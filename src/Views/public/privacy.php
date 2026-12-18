@@ -6,7 +6,7 @@ use App\Core\View;
 /** @var array<string, string> $settings */
 $instName = $settings['institution_name'] ?? 'SIAKAD';
 ?>
-<section class="section-surface" style="padding: 56px 0 72px;">
+<section class="section-canvas" style="padding: 48px 0 64px;">
     <div class="container" style="max-width: 820px;">
         <h1 class="section-heading" style="margin-bottom: 12px;">Kebijakan Umum</h1>
         <p class="section-sub" style="margin-bottom: 28px;">
