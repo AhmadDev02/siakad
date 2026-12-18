@@ -29,6 +29,7 @@
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23465A73' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
@@ -56,6 +57,7 @@
   --danger-ink: #FCA5A5;
   --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.25);
   --shadow-elevated: 0 20px 44px rgba(0, 0, 0, 0.45);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A6B8CE' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
@@ -753,7 +755,8 @@ input:disabled,
 
 .field input,
 .field select,
-.field textarea {
+.field textarea,
+table.data-table select {
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -761,11 +764,28 @@ input:disabled,
   padding: 9px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
+  background-color: var(--bg-surface);
   color: var(--ink-primary);
   font-family: inherit;
   font-size: 0.875rem;
-  transition: border-color 150ms var(--ease-soft), box-shadow 150ms var(--ease-soft);
+  line-height: 1.4;
+  transition: border-color 150ms var(--ease-soft);
+}
+
+.field select,
+table.data-table select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+}
+
+select option {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
 }
 
 .field textarea {
@@ -775,10 +795,12 @@ input:disabled,
 
 .field input:focus,
 .field select:focus,
-.field textarea:focus {
+.field textarea:focus,
+table.data-table select:focus {
   border-color: var(--sky-primary);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
-  outline: none;
+  outline: 2px solid var(--sky-primary);
+  outline-offset: -1px;
+  box-shadow: none;
 }
 
 .checkbox-label {
