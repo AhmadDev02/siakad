@@ -4,6 +4,8 @@ declare(strict_types=1);
 use App\Core\Config;
 use App\Core\Session;
 use App\Core\View;
+
+/** @var array<string, string>|null $flash */
 ?>
 <section class="auth-wrap">
     <div class="auth-card">

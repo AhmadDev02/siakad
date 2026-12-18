@@ -3,8 +3,9 @@ declare(strict_types=1);
 
 use App\Core\View;
 use App\Core\Auth;
-use App\Core\Session;
 
+/** @var array<string, string> $settings */
+/** @var string $content */
 $instName = $settings['institution_name'] ?? 'Institusi Akademik [Atur di Pengaturan]';
 $currentUser = $currentUser ?? Auth::webUser();
 $currentAdmin = $currentAdmin ?? Auth::webAdmin();
@@ -15,6 +16,7 @@ $currentAdmin = $currentAdmin ?? Auth::webAdmin();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= View::e($title ?? 'SIAKAD') ?></title>
+    <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">

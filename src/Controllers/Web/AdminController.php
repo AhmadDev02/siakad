@@ -15,6 +15,7 @@ use App\Repositories\LecturerRepository;
 use App\Repositories\MaterialRepository;
 use App\Repositories\ScheduleRepository;
 use App\Repositories\SettingsRepository;
+use App\Repositories\StatsRepository;
 use App\Repositories\UserRepository;
 use App\Repositories\ZoomMeetingRepository;
 use App\Services\AuditLogger;
@@ -36,27 +37,16 @@ final class AdminController
         }
 
         $scopeBureauId = $this->scopedBureauId($admin);
-        $classes = (new ClassRepository())->all($scopeBureauId);
-        $schedules = (new ScheduleRepository())->all($scopeBureauId);
-        $materials = (new MaterialRepository())->all($scopeBureauId);
-        $lecturers = (new LecturerRepository())->all($scopeBureauId);
-        $zooms = (new ZoomMeetingRepository())->all($scopeBureauId);
+        $counts = (new StatsRepository())->counts($scopeBureauId);
+        $schedules = (new ScheduleRepository())->all($scopeBureauId, null, 5);
         $recentLogs = (new AuditLogRepository())->list($scopeBureauId, null, null, 8);
-        $bureaus = (new BureauRepository())->all();
 
         Response::html(View::render('admin/index', [
             'title' => 'Ringkasan Admin Akademik',
             'admin' => $admin,
             'settings' => $settings,
-            'bureaus' => $bureaus,
-            'counts' => [
-                'classes' => count($classes),
-                'schedules' => count($schedules),
-                'materials' => count($materials),
-                'lecturers' => count($lecturers),
-                'zooms' => count($zooms),
-            ],
-            'schedules' => array_slice($schedules, 0, 5),
+            'counts' => $counts,
+            'schedules' => $schedules,
             'recentLogs' => $recentLogs,
             'activeNav' => 'overview',
             'flash' => Session::pullFlash(),

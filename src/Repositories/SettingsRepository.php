@@ -7,19 +7,27 @@ use App\Core\Database;
 
 final class SettingsRepository
 {
+    private static ?array $cache = null;
+
     public function allMap(): array
     {
+        if (self::$cache !== null) {
+            return self::$cache;
+        }
+
         $pdo = Database::connection();
         $rows = $pdo->query('SELECT setting_key, setting_value FROM app_settings')->fetchAll();
         $map = [];
         foreach ($rows as $row) {
             $map[(string) $row['setting_key']] = (string) $row['setting_value'];
         }
+        self::$cache = $map;
         return $map;
     }
 
     public function set(string $key, string $value): void
     {
+        self::$cache = null;
         $pdo = Database::connection();
         if (Database::isPostgres()) {
             $stmt = $pdo->prepare(

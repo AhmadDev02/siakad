@@ -4,6 +4,10 @@ declare(strict_types=1);
 use App\Core\Session;
 use App\Core\View;
 
+/** @var array<string, mixed> $user */
+/** @var array<string, string> $settings */
+/** @var string $content */
+/** @var array<string, string>|null $flash */
 $instName = $settings['institution_name'] ?? 'SIAKAD';
 $activeTab = $activeTab ?? 'overview';
 $initials = strtoupper(substr((string) ($user['full_name'] ?? 'U'), 0, 2));
@@ -14,6 +18,7 @@ $initials = strtoupper(substr((string) ($user['full_name'] ?? 'U'), 0, 2));
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= View::e($title ?? 'Dashboard Akademik') ?></title>
+    <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">

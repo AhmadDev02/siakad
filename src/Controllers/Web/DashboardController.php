@@ -10,10 +10,10 @@ use App\Core\Session;
 use App\Core\View;
 use App\Repositories\BureauRepository;
 use App\Repositories\ClassRepository;
-use App\Repositories\LecturerRepository;
 use App\Repositories\MaterialRepository;
 use App\Repositories\ScheduleRepository;
 use App\Repositories\SettingsRepository;
+use App\Repositories\StatsRepository;
 use App\Repositories\ZoomMeetingRepository;
 
 final class DashboardController
@@ -34,24 +34,25 @@ final class DashboardController
 
         $classRepo = new ClassRepository();
         $enrolledIds = $classRepo->enrolledClassIds((int) $user['id']);
-        $classes = $classRepo->all($bureauFilter, true);
-        $schedules = (new ScheduleRepository())->all($bureauFilter, $dayFilter !== '' ? $dayFilter : null);
-        $materials = (new MaterialRepository())->all($bureauFilter);
-        $lecturers = (new LecturerRepository())->all($bureauFilter);
-        $zooms = (new ZoomMeetingRepository())->all($bureauFilter);
+        $counts = (new StatsRepository())->counts($bureauFilter, true);
         $bureaus = (new BureauRepository())->all();
         $settings = (new SettingsRepository())->allMap();
+
+        $classes = ($tab === 'overview' || $tab === 'classes') ? $classRepo->all($bureauFilter, true) : [];
+        $schedules = ($tab === 'overview' || $tab === 'schedules') ? (new ScheduleRepository())->all($bureauFilter, $dayFilter !== '' ? $dayFilter : null) : [];
+        $materials = ($tab === 'overview' || $tab === 'materials') ? (new MaterialRepository())->all($bureauFilter) : [];
+        $zooms = ($tab === 'zoom') ? (new ZoomMeetingRepository())->all($bureauFilter) : [];
 
         Response::html(View::render('dashboard/index', [
             'title' => 'Dashboard Akademik',
             'user' => $user,
             'settings' => $settings,
             'bureaus' => $bureaus,
+            'counts' => $counts,
             'classes' => $classes,
             'enrolledIds' => $enrolledIds,
             'schedules' => $schedules,
             'materials' => $materials,
-            'lecturers' => $lecturers,
             'zooms' => $zooms,
             'bureauFilter' => $bureauFilter,
             'dayFilter' => $dayFilter,

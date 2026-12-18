@@ -4,6 +4,16 @@ declare(strict_types=1);
 use App\Core\Session;
 use App\Core\View;
 
+/** @var array<int, int> $enrolledIds */
+/** @var array<int, array<string, mixed>> $bureaus */
+/** @var array<int, array<string, mixed>> $classes */
+/** @var array<int, array<string, mixed>> $schedules */
+/** @var array<int, array<string, mixed>> $materials */
+/** @var array<int, array<string, mixed>> $zooms */
+/** @var array<string, int> $counts */
+/** @var int|null $bureauFilter */
+/** @var string $dayFilter */
+/** @var string $activeTab */
 $enrolledCount = count($enrolledIds);
 $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 ?>
@@ -45,15 +55,15 @@ $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     </div>
     <div class="metric-box">
         <p class="metric-label">Kelas Tersedia</p>
-        <p class="metric-value mono"><?= count($classes) ?></p>
+        <p class="metric-value mono"><?= (int) ($counts['classes'] ?? count($classes)) ?></p>
     </div>
     <div class="metric-box">
         <p class="metric-label">Jadwal Kuliah</p>
-        <p class="metric-value mono"><?= count($schedules) ?></p>
+        <p class="metric-value mono"><?= (int) ($counts['schedules'] ?? count($schedules)) ?></p>
     </div>
     <div class="metric-box">
         <p class="metric-label">Sesi Zoom</p>
-        <p class="metric-value mono"><?= count($zooms) ?></p>
+        <p class="metric-value mono"><?= (int) ($counts['zooms'] ?? count($zooms)) ?></p>
     </div>
 </div>
 

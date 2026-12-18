@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 use App\Core\View;
 
+/** @var array<string, string> $settings */
+/** @var array<int, array<string, mixed>> $classes */
+/** @var array<int, array<string, mixed>> $schedules */
+/** @var array<string, int> $counts */
 $instName = $settings['institution_name'] ?? 'Institusi Akademik [Atur di Pengaturan]';
 $instTagline = $settings['institution_tagline'] ?? 'Portal Akademik Terpadu untuk Kelas, Materi, Jadwal Dosen, dan Kelas Zoom';
 ?>

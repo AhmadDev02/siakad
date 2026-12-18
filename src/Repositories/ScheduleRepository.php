@@ -7,7 +7,7 @@ use App\Core\Database;
 
 final class ScheduleRepository
 {
-    public function all(?int $bureauId = null, ?string $day = null): array
+    public function all(?int $bureauId = null, ?string $day = null, ?int $limit = null): array
     {
         $pdo = Database::connection();
         $sql = 'SELECT s.*,
@@ -43,6 +43,10 @@ final class ScheduleRepository
             WHEN 'Jumat' THEN 5
             WHEN 'Sabtu' THEN 6
             ELSE 7 END, s.start_time ASC";
+
+        if ($limit !== null && $limit > 0) {
+            $sql .= ' LIMIT ' . $limit;
+        }
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);
