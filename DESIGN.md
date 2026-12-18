@@ -1,24 +1,20 @@
 # Design Direction - SIAKAD
 
 ## Design Read
-Reading this as: Academic portal and multi-role administration system for general learners and university/institution bureau admins, in a soft modern editorial-academic style, dial ENERGY 2 / RHYTHM 2 / MOTION 2.
+Reading this as: Kinetic academic portal and bureau administration workspace, in a modern sky-blue editorial style with dual Light and Dark modes, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
 
 ## Purpose Decisions (R-31)
-- **Color Palette (R-01, R-29)**:
-  - Canvas `#F7F8FA` and Surface `#FFFFFF`: soft cool-alabaster ground keeps long schedule tables and reading modules comfortable on the eyes without sterile pure-white glare.
-  - Primary Core `#263B59` (Deep Slate-Navy): conveys academic authority and trust while pairing at 11.34:1 contrast with white text.
-  - Secondary Soft Tint `#EDF2F7` / `#F4F1EA` (Warm Paper Tint): separates alternating landing sections and summary strips without heavy borders.
-  - Deliberate Accent `#2B7A78` (Soft Sage-Teal, active tint `#E6F4F3` with `#164E4D` text): highlights the primary focal action (join Zoom class, active sidebar destination, primary CTA) at > 5:1 WCAG AA contrast.
+- **Color Palette (R-01, R-29, R-34)**:
+  - Light Mode: Cool ice canvas `#F4F8FC`, crisp white surfaces `#FFFFFF`, sky-tinted alternate bands `#EAF2FB`, deep ink `#0F1E33` (15.70:1), muted slate `#465A73` (7.07:1).
+  - Dark Mode: Deep midnight slate `#0B1320`, elevated cards `#111C2E` and `#16243A`, primary ink `#F1F6FC` (17.13:1), muted `#A6B8CE` (8.43:1).
+  - Primary Accent (Biru Muda): `#38BDF8` paired with `#082038` ink on filled interactive controls (7.69:1), complemented by `#0369A1` in Light Mode (5.93:1 with white) and `#7DD3FC` links in Dark Mode (10.25:1).
 - **Typography (R-06)**:
-  - `Plus Jakarta Sans` (with `system-ui, -apple-system, sans-serif` fallback): clean geometric-humanist sans-serif designed for Indonesian and multi-script legibility across headings, forms, and dense schedule tables.
-  - `IBM Plex Mono` (with `ui-monospace, monospace` fallback): restricted strictly to course codes (`IF-301`), timestamps, and JSON API/log snippets with `tabular-nums` alignment.
-- **Layout & Rhythm (R-05, R-14)**:
-  - Welcome page alternates an asymmetric split hero (editorial intro + live academic module schedule preview from database) with a two-column role workflow breakdown (User Portal vs `/admin` Bureau Control) and a practical Zoom + Flutter API readiness strip.
-  - Dashboard and `/admin` views prioritize the user's primary task on each screen (active schedule + Zoom join on User Dashboard; scoped table + quick-add drawer/modal on Admin screens) rather than repeating identical 4-card stat rows everywhere.
+  - `Space Grotesk` for headings and display titles: geometric modernity inspired by kinetic editorial templates without oversized bloat.
+  - `Plus Jakarta Sans` for body copy, forms, and dense tables at a balanced `14.5px` base and `14px` control text (`13px` labels) so inputs never feel oversized.
+  - `IBM Plex Mono` exclusively for course codes, time ranges, and REST API endpoints.
+- **Layout & Navigation (R-05, R-24)**:
+  - Public navbar exposes only user-facing links plus Theme Toggle and a single right-aligned `Masuk` button; registration lives inside `/login`, and `/admin` is never advertised on public pages.
+  - Public footer carries only brand copyright (`ahdev02`) and two real legal routes (`/kebijakan-umum`, `/ketentuan`), avoiding repeated navbar links.
+  - Admin and User app shells pin the left sidebar (`position: sticky; top: 0; height: 100dvh`) on desktop so scrolling content never drags the sidebar down.
 - **Motion (R-19, MOTION 2)**:
-  - Purposeful, soft transitions: 420ms `cubic-bezier(0.22, 1, 0.36, 1)` scroll-reveal entrance on landing sections, smooth focus/hover lift (2px), and gentle drawer/modal transitions.
-  - Zero infinite pulse/bounce loops; all motion disables cleanly under `@media (prefers-reduced-motion: reduce)`.
-- **Honest Assets (R-23, R-38)**:
-  - Institution name and tagline are configurable via `APP_INSTITUTION` / Super Admin Settings so the system fits any campus or training institution once finalized.
-  - Brand mark uses a clean geometric typographic monogram (`SK`) and user avatars use initials rather than invented photos or stock illustrations.
-  - Zero fabricated counts, percentages, or testimonials; all dashboard figures reflect real database rows.
+  - Staggered hero entrance, interactive showcase slide switcher, smooth hover elevation, and a pausable academic module ticker strip, all honoring `prefers-reduced-motion: reduce`.

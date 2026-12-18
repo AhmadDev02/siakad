@@ -33,4 +33,24 @@ final class HomeController
 
         Response::html($html);
     }
+
+    public function privacy(Request $request): void
+    {
+        $settings = (new SettingsRepository())->allMap();
+        Response::html(View::render('public/privacy', [
+            'title' => 'Kebijakan Umum | ' . ($settings['institution_name'] ?? 'SIAKAD'),
+            'settings' => $settings,
+            'currentUser' => Auth::webUser(),
+        ], 'public'));
+    }
+
+    public function terms(Request $request): void
+    {
+        $settings = (new SettingsRepository())->allMap();
+        Response::html(View::render('public/terms', [
+            'title' => 'Syarat & Ketentuan | ' . ($settings['institution_name'] ?? 'SIAKAD'),
+            'settings' => $settings,
+            'currentUser' => Auth::webUser(),
+        ], 'public'));
+    }
 }

@@ -18,9 +18,9 @@ $enrolledCount = count($enrolledIds);
 $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 ?>
 
-<form method="GET" action="/dashboard" class="surface-card filter-bar" style="padding: 16px 20px;">
+<form method="GET" action="/dashboard" class="surface-card filter-bar" style="padding: 16px 18px;">
     <input type="hidden" name="tab" value="<?= View::e($activeTab) ?>">
-    <div class="field" style="min-width: 200px; flex: 1;">
+    <div class="field">
         <label for="filter-bureau">Filter Biro / Unit</label>
         <select id="filter-bureau" name="bureau_id">
             <option value="">Semua Biro</option>
@@ -32,7 +32,7 @@ $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
         </select>
     </div>
 
-    <div class="field" style="min-width: 170px;">
+    <div class="field">
         <label for="filter-day">Filter Hari Jadwal</label>
         <select id="filter-day" name="day">
             <option value="">Semua Hari</option>
@@ -42,10 +42,12 @@ $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
         </select>
     </div>
 
-    <button type="submit" class="btn btn-primary">Terapkan Filter</button>
-    <?php if ($bureauFilter !== null || $dayFilter !== ''): ?>
-        <a class="btn btn-outline" href="/dashboard?tab=<?= View::e($activeTab) ?>">Reset</a>
-    <?php endif; ?>
+    <div class="filter-actions">
+        <button type="submit" class="btn btn-primary">Terapkan Filter</button>
+        <?php if ($bureauFilter !== null || $dayFilter !== ''): ?>
+            <a class="btn btn-outline" href="/dashboard?tab=<?= View::e($activeTab) ?>">Reset</a>
+        <?php endif; ?>
+    </div>
 </form>
 
 <div class="metric-strip">

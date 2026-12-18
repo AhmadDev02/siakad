@@ -41,6 +41,8 @@ $dashboardController = new DashboardController();
 $adminController = new AdminController();
 
 $router->get('/', [$homeController, 'index']);
+$router->get('/kebijakan-umum', [$homeController, 'privacy']);
+$router->get('/ketentuan', [$homeController, 'terms']);
 $router->get('/login', [$authController, 'showLogin']);
 $router->post('/login', [$authController, 'login']);
 $router->get('/register', [$authController, 'showRegister']);

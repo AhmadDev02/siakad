@@ -1,8 +1,40 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Scroll reveal for landing sections; skipped immediately under reduced-motion.
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const reveals = document.querySelectorAll('.reveal');
 
+  // Light / Dark Theme Toggle (persisted in localStorage, synchronized across tabs)
+  const applyThemeUI = (theme) => {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      const label = btn.querySelector('[data-theme-label]');
+      const sunIcon = btn.querySelector('[data-icon-sun]');
+      const moonIcon = btn.querySelector('[data-icon-moon]');
+      if (label) {
+        label.textContent = isDark ? 'Terang' : 'Gelap';
+      }
+      if (sunIcon) {
+        sunIcon.style.display = isDark ? 'block' : 'none';
+      }
+      if (moonIcon) {
+        moonIcon.style.display = isDark ? 'none' : 'block';
+      }
+    });
+  };
+
+  const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+  applyThemeUI(currentTheme);
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('siakad_theme', next);
+      applyThemeUI(next);
+    });
+  });
+
+  // Scroll reveal for landing sections
+  const reveals = document.querySelectorAll('.reveal');
   if (prefersReduced || !('IntersectionObserver' in window)) {
     reveals.forEach((el) => el.classList.add('is-visible'));
   } else {
@@ -15,12 +47,42 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     reveals.forEach((el) => observer.observe(el));
   }
 
-  // Mobile drawer toggle for public navbar and admin/app sidebar.
+  // Interactive Hero Showcase Tabs
+  const showcaseTabs = document.querySelectorAll('[data-showcase-tab]');
+  const showcaseSlides = document.querySelectorAll('[data-showcase-slide]');
+  if (showcaseTabs.length && showcaseSlides.length) {
+    showcaseTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-showcase-tab');
+        showcaseTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        showcaseSlides.forEach((slide) => {
+          slide.classList.toggle('is-active', slide.getAttribute('data-showcase-slide') === target);
+        });
+      });
+    });
+  }
+
+  // Pause / Play control for continuous ticker motion (accessibility)
+  const tickerTrack = document.querySelector('[data-ticker-track]');
+  const tickerToggle = document.querySelector('[data-ticker-toggle]');
+  if (tickerTrack && tickerToggle) {
+    tickerToggle.addEventListener('click', () => {
+      const paused = tickerTrack.classList.toggle('is-paused');
+      tickerToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      tickerToggle.textContent = paused ? 'Putar' : 'Jeda';
+    });
+  }
+
+  // Mobile sidebar drawer for dashboard & /admin
   const sidebar = document.querySelector('[data-sidebar]');
   const sidebarBtn = document.querySelector('[data-sidebar-toggle]');
   const sidebarClose = document.querySelector('[data-sidebar-close]');
@@ -49,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Mobile public navigation menu toggle.
+  // Mobile public navigation menu toggle
   const pubToggle = document.querySelector('[data-public-menu-toggle]');
   const pubDrawer = document.getElementById('public-mobile-menu');
   if (pubToggle && pubDrawer) {
@@ -65,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Dialog open/close with native Escape support.
+  // Dialog open/close with Escape support
   document.querySelectorAll('[data-open-dialog]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-open-dialog');
@@ -85,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Audit log JSON detail modal population.
+  // Audit log JSON detail modal population
   const logDialog = document.getElementById('log-detail-dialog');
   const logBefore = document.getElementById('log-before-json');
   const logAfter = document.getElementById('log-after-json');
@@ -102,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Zoom mode switcher (API vs Manual URL).
+  // Zoom mode switcher (API vs Manual URL)
   const zoomModeSelect = document.getElementById('creation_mode');
   const manualUrlWrap = document.getElementById('manual-url-wrap');
   const manualUrlInput = document.getElementById('join_url');
@@ -116,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
     syncMode();
   }
 
-  // Confirm destructive deletions clearly before submitting.
+  // Confirm destructive deletions before submitting
   document.querySelectorAll('form[data-confirm]').forEach((form) => {
     form.addEventListener('submit', (e) => {
       const msg = form.getAttribute('data-confirm') || 'Yakin ingin menghapus data ini?';

@@ -14,9 +14,9 @@ $isSuper = Auth::isSuperAdmin($admin);
 $actions = ['LOGIN', 'LOGOUT', 'CREATE', 'UPDATE', 'DELETE', 'PERMISSION_UPDATE', 'ZOOM_SYNC'];
 ?>
 
-<form method="GET" action="/admin/logs" class="surface-card filter-bar" style="padding: 16px 20px;">
+<form method="GET" action="/admin/logs" class="surface-card filter-bar" style="padding: 16px 18px;">
     <?php if ($isSuper): ?>
-        <div class="field" style="min-width: 190px;">
+        <div class="field">
             <label for="log-bureau">Biro</label>
             <select id="log-bureau" name="bureau_id">
                 <option value="">Semua Biro</option>
@@ -29,7 +29,7 @@ $actions = ['LOGIN', 'LOGOUT', 'CREATE', 'UPDATE', 'DELETE', 'PERMISSION_UPDATE'
         </div>
     <?php endif; ?>
 
-    <div class="field" style="min-width: 170px;">
+    <div class="field">
         <label for="log-action">Jenis Aksi</label>
         <select id="log-action" name="action">
             <option value="">Semua Aksi</option>
@@ -39,13 +39,15 @@ $actions = ['LOGIN', 'LOGOUT', 'CREATE', 'UPDATE', 'DELETE', 'PERMISSION_UPDATE'
         </select>
     </div>
 
-    <div class="field" style="min-width: 220px; flex: 1;">
+    <div class="field">
         <label for="log-search">Cari Nama Admin / Aktivitas</label>
         <input id="log-search" name="q" type="search" value="<?= View::e($search) ?>" placeholder="Ketik nama admin atau deskripsi...">
     </div>
 
-    <button type="submit" class="btn btn-primary">Saring Log</button>
-    <a class="btn btn-outline" href="/admin/logs">Reset</a>
+    <div class="filter-actions">
+        <button type="submit" class="btn btn-primary">Saring Log</button>
+        <a class="btn btn-outline" href="/admin/logs">Reset</a>
+    </div>
 </form>
 
 <section class="surface-card">
