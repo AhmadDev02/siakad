@@ -5,6 +5,12 @@ use App\Core\Auth;
 use App\Core\Session;
 use App\Core\View;
 
+/** @var array<string, mixed> $admin */
+/** @var array<int, array<string, mixed>> $classes */
+/** @var array<int, array<string, mixed>> $lecturers */
+/** @var array<int, array<string, mixed>> $zooms */
+/** @var array<int, array<string, mixed>> $schedules */
+/** @var array<string, mixed>|null $editRow */
 $canCreate = Auth::can($admin, 'create');
 $canUpdate = Auth::can($admin, 'update');
 $canDelete = Auth::can($admin, 'delete');

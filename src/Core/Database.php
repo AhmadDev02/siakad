@@ -46,9 +46,12 @@ final class Database
     /**
      * Normalizes boolean parameters for PDO across PostgreSQL and SQLite.
      */
-    public static function boolParam(bool $value): int|bool
+    public static function boolParam(bool $value): int|string
     {
-        return self::isPostgres() ? $value : ($value ? 1 : 0);
+        if (self::isPostgres()) {
+            return $value ? 'true' : 'false';
+        }
+        return $value ? 1 : 0;
     }
 
     public static function trueLiteral(): string

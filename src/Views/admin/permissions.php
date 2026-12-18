@@ -3,6 +3,11 @@ declare(strict_types=1);
 
 use App\Core\Session;
 use App\Core\View;
+
+/** @var array<string, mixed> $admin */
+/** @var array<int, array<string, mixed>> $bureaus */
+/** @var array<int, array<string, mixed>> $allUsers */
+/** @var array<string, string> $settings */
 ?>
 
 <section class="surface-card">

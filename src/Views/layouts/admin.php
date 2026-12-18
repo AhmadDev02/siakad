@@ -5,6 +5,10 @@ use App\Core\Auth;
 use App\Core\Session;
 use App\Core\View;
 
+/** @var array<string, mixed> $admin */
+/** @var array<string, string> $settings */
+/** @var string $content */
+
 $instName = $settings['institution_name'] ?? 'SIAKAD';
 $activeNav = $activeNav ?? 'overview';
 $isSuper = Auth::isSuperAdmin($admin);

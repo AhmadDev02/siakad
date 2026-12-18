@@ -4,6 +4,12 @@ declare(strict_types=1);
 use App\Core\Auth;
 use App\Core\View;
 
+/** @var array<string, mixed> $admin */
+/** @var array<int, array<string, mixed>> $bureaus */
+/** @var array<int, array<string, mixed>> $logs */
+/** @var int|null $filterBureau */
+/** @var string $filterAction */
+/** @var string $search */
 $isSuper = Auth::isSuperAdmin($admin);
 $actions = ['LOGIN', 'LOGOUT', 'CREATE', 'UPDATE', 'DELETE', 'PERMISSION_UPDATE', 'ZOOM_SYNC'];
 ?>

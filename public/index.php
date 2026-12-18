@@ -35,94 +35,94 @@ $request = new Request();
 $router = new Router();
 
 // Web routes (Welcome, User Auth, User Dashboard)
-$home = new HomeController();
-$auth = new AuthController();
-$dash = new DashboardController();
-$admin = new AdminController();
+$homeController = new HomeController();
+$authController = new AuthController();
+$dashboardController = new DashboardController();
+$adminController = new AdminController();
 
-$router->get('/', [$home, 'index']);
-$router->get('/login', [$auth, 'showLogin']);
-$router->post('/login', [$auth, 'login']);
-$router->get('/register', [$auth, 'showRegister']);
-$router->post('/register', [$auth, 'register']);
-$router->post('/logout', [$auth, 'logout']);
+$router->get('/', [$homeController, 'index']);
+$router->get('/login', [$authController, 'showLogin']);
+$router->post('/login', [$authController, 'login']);
+$router->get('/register', [$authController, 'showRegister']);
+$router->post('/register', [$authController, 'register']);
+$router->post('/logout', [$authController, 'logout']);
 
-$router->get('/dashboard', [$dash, 'index']);
-$router->post('/dashboard/enroll', [$dash, 'toggleEnroll']);
+$router->get('/dashboard', [$dashboardController, 'index']);
+$router->post('/dashboard/enroll', [$dashboardController, 'toggleEnroll']);
 
 // Unified Admin Portal (/admin for both Super Admin and Admin Biro)
-$router->get('/admin', [$admin, 'index']);
-$router->post('/admin/login', [$admin, 'login']);
-$router->post('/admin/logout', [$admin, 'logout']);
+$router->get('/admin', [$adminController, 'index']);
+$router->post('/admin/login', [$adminController, 'login']);
+$router->post('/admin/logout', [$adminController, 'logout']);
 
-$router->get('/admin/classes', [$admin, 'classes']);
-$router->post('/admin/classes/save', [$admin, 'saveClass']);
-$router->post('/admin/classes/delete', [$admin, 'deleteClass']);
+$router->get('/admin/classes', [$adminController, 'classes']);
+$router->post('/admin/classes/save', [$adminController, 'saveClass']);
+$router->post('/admin/classes/delete', [$adminController, 'deleteClass']);
 
-$router->get('/admin/materials', [$admin, 'materials']);
-$router->post('/admin/materials/save', [$admin, 'saveMaterial']);
-$router->post('/admin/materials/delete', [$admin, 'deleteMaterial']);
+$router->get('/admin/materials', [$adminController, 'materials']);
+$router->post('/admin/materials/save', [$adminController, 'saveMaterial']);
+$router->post('/admin/materials/delete', [$adminController, 'deleteMaterial']);
 
-$router->get('/admin/lecturers', [$admin, 'lecturers']);
-$router->post('/admin/lecturers/save', [$admin, 'saveLecturer']);
-$router->post('/admin/lecturers/delete', [$admin, 'deleteLecturer']);
+$router->get('/admin/lecturers', [$adminController, 'lecturers']);
+$router->post('/admin/lecturers/save', [$adminController, 'saveLecturer']);
+$router->post('/admin/lecturers/delete', [$adminController, 'deleteLecturer']);
 
-$router->get('/admin/schedules', [$admin, 'schedules']);
-$router->post('/admin/schedules/save', [$admin, 'saveSchedule']);
-$router->post('/admin/schedules/delete', [$admin, 'deleteSchedule']);
+$router->get('/admin/schedules', [$adminController, 'schedules']);
+$router->post('/admin/schedules/save', [$adminController, 'saveSchedule']);
+$router->post('/admin/schedules/delete', [$adminController, 'deleteSchedule']);
 
-$router->get('/admin/zoom', [$admin, 'zoom']);
-$router->post('/admin/zoom/save', [$admin, 'saveZoom']);
-$router->post('/admin/zoom/sync', [$admin, 'syncZoom']);
-$router->post('/admin/zoom/settings', [$admin, 'saveZoomSettings']);
-$router->post('/admin/zoom/delete', [$admin, 'deleteZoom']);
+$router->get('/admin/zoom', [$adminController, 'zoom']);
+$router->post('/admin/zoom/save', [$adminController, 'saveZoom']);
+$router->post('/admin/zoom/sync', [$adminController, 'syncZoom']);
+$router->post('/admin/zoom/settings', [$adminController, 'saveZoomSettings']);
+$router->post('/admin/zoom/delete', [$adminController, 'deleteZoom']);
 
-$router->get('/admin/permissions', [$admin, 'permissions']);
-$router->post('/admin/bureaus/save', [$admin, 'saveBureau']);
-$router->post('/admin/permissions/create-admin', [$admin, 'saveAdminAccount']);
-$router->post('/admin/permissions/update', [$admin, 'updatePermissions']);
-$router->post('/admin/settings/save', [$admin, 'saveInstitutionSettings']);
+$router->get('/admin/permissions', [$adminController, 'permissions']);
+$router->post('/admin/bureaus/save', [$adminController, 'saveBureau']);
+$router->post('/admin/permissions/create-admin', [$adminController, 'saveAdminAccount']);
+$router->post('/admin/permissions/update', [$adminController, 'updatePermissions']);
+$router->post('/admin/settings/save', [$adminController, 'saveInstitutionSettings']);
 
-$router->get('/admin/logs', [$admin, 'logs']);
+$router->get('/admin/logs', [$adminController, 'logs']);
 
 // REST API v1 for Flutter Mobile & External Clients
-$apiAuth = new ApiAuthController();
-$apiPub = new ApiPublicController();
-$apiAdm = new ApiAdminController();
+$apiAuthController = new ApiAuthController();
+$apiPublicController = new ApiPublicController();
+$apiAdminController = new ApiAdminController();
 
-$router->get('/api/v1/health', [$apiPub, 'health']);
-$router->post('/api/v1/auth/register', [$apiAuth, 'register']);
-$router->post('/api/v1/auth/login', [$apiAuth, 'login']);
-$router->get('/api/v1/auth/me', [$apiAuth, 'me']);
+$router->get('/api/v1/health', [$apiPublicController, 'health']);
+$router->post('/api/v1/auth/register', [$apiAuthController, 'register']);
+$router->post('/api/v1/auth/login', [$apiAuthController, 'login']);
+$router->get('/api/v1/auth/me', [$apiAuthController, 'me']);
 
-$router->get('/api/v1/dashboard', [$apiPub, 'dashboard']);
-$router->get('/api/v1/bureaus', [$apiPub, 'bureaus']);
-$router->get('/api/v1/classes', [$apiPub, 'classes']);
-$router->get('/api/v1/classes/{id}', [$apiPub, 'classDetail']);
-$router->post('/api/v1/classes/{id}/enroll', [$apiPub, 'toggleEnroll']);
-$router->get('/api/v1/schedules', [$apiPub, 'schedules']);
-$router->get('/api/v1/materials', [$apiPub, 'materials']);
-$router->get('/api/v1/lecturers', [$apiPub, 'lecturers']);
-$router->get('/api/v1/zoom/meetings', [$apiPub, 'zoomMeetings']);
+$router->get('/api/v1/dashboard', [$apiPublicController, 'dashboard']);
+$router->get('/api/v1/bureaus', [$apiPublicController, 'bureaus']);
+$router->get('/api/v1/classes', [$apiPublicController, 'classes']);
+$router->get('/api/v1/classes/{id}', [$apiPublicController, 'classDetail']);
+$router->post('/api/v1/classes/{id}/enroll', [$apiPublicController, 'toggleEnroll']);
+$router->get('/api/v1/schedules', [$apiPublicController, 'schedules']);
+$router->get('/api/v1/materials', [$apiPublicController, 'materials']);
+$router->get('/api/v1/lecturers', [$apiPublicController, 'lecturers']);
+$router->get('/api/v1/zoom/meetings', [$apiPublicController, 'zoomMeetings']);
 
 // Admin REST API v1 (RBAC & Bureau Scoped + Audit Logged)
-$router->get('/api/v1/admin/classes', [$apiAdm, 'listClasses']);
-$router->post('/api/v1/admin/classes', [$apiAdm, 'createClass']);
-$router->put('/api/v1/admin/classes/{id}', [$apiAdm, 'updateClass']);
-$router->delete('/api/v1/admin/classes/{id}', [$apiAdm, 'deleteClass']);
+$router->get('/api/v1/admin/classes', [$apiAdminController, 'listClasses']);
+$router->post('/api/v1/admin/classes', [$apiAdminController, 'createClass']);
+$router->put('/api/v1/admin/classes/{id}', [$apiAdminController, 'updateClass']);
+$router->delete('/api/v1/admin/classes/{id}', [$apiAdminController, 'deleteClass']);
 
-$router->get('/api/v1/admin/schedules', [$apiAdm, 'listSchedules']);
-$router->post('/api/v1/admin/schedules', [$apiAdm, 'createSchedule']);
-$router->delete('/api/v1/admin/schedules/{id}', [$apiAdm, 'deleteSchedule']);
+$router->get('/api/v1/admin/schedules', [$apiAdminController, 'listSchedules']);
+$router->post('/api/v1/admin/schedules', [$apiAdminController, 'createSchedule']);
+$router->delete('/api/v1/admin/schedules/{id}', [$apiAdminController, 'deleteSchedule']);
 
-$router->get('/api/v1/admin/materials', [$apiAdm, 'listMaterials']);
-$router->post('/api/v1/admin/materials', [$apiAdm, 'createMaterial']);
-$router->delete('/api/v1/admin/materials/{id}', [$apiAdm, 'deleteMaterial']);
+$router->get('/api/v1/admin/materials', [$apiAdminController, 'listMaterials']);
+$router->post('/api/v1/admin/materials', [$apiAdminController, 'createMaterial']);
+$router->delete('/api/v1/admin/materials/{id}', [$apiAdminController, 'deleteMaterial']);
 
-$router->post('/api/v1/admin/zoom/meetings', [$apiAdm, 'createZoomMeeting']);
-$router->get('/api/v1/admin/logs', [$apiAdm, 'listLogs']);
-$router->get('/api/v1/admin/permissions', [$apiAdm, 'listPermissions']);
-$router->patch('/api/v1/admin/permissions/{id}', [$apiAdm, 'updatePermissions']);
+$router->post('/api/v1/admin/zoom/meetings', [$apiAdminController, 'createZoomMeeting']);
+$router->get('/api/v1/admin/logs', [$apiAdminController, 'listLogs']);
+$router->get('/api/v1/admin/permissions', [$apiAdminController, 'listPermissions']);
+$router->patch('/api/v1/admin/permissions/{id}', [$apiAdminController, 'updatePermissions']);
 
 try {
     $router->dispatch($request);

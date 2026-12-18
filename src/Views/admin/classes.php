@@ -5,6 +5,10 @@ use App\Core\Auth;
 use App\Core\Session;
 use App\Core\View;
 
+/** @var array<string, mixed> $admin */
+/** @var array<int, array<string, mixed>> $bureaus */
+/** @var array<int, array<string, mixed>> $classes */
+/** @var array<string, mixed>|null $editRow */
 $isSuper = Auth::isSuperAdmin($admin);
 $canCreate = Auth::can($admin, 'create');
 $canUpdate = Auth::can($admin, 'update');

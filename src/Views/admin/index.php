@@ -4,6 +4,10 @@ declare(strict_types=1);
 use App\Core\Auth;
 use App\Core\View;
 
+/** @var array<string, mixed> $admin */
+/** @var array<string, int> $counts */
+/** @var array<int, array<string, mixed>> $schedules */
+/** @var array<int, array<string, mixed>> $recentLogs */
 $isSuper = Auth::isSuperAdmin($admin);
 ?>
 

@@ -5,6 +5,13 @@ use App\Core\Auth;
 use App\Core\Session;
 use App\Core\View;
 
+/** @var array<string, mixed> $admin */
+/** @var array<int, array<string, mixed>> $bureaus */
+/** @var array<int, array<string, mixed>> $classes */
+/** @var array<int, array<string, mixed>> $zooms */
+/** @var array<string, string> $settings */
+/** @var bool $zoomConfigured */
+/** @var string $zoomSource */
 $isSuper = Auth::isSuperAdmin($admin);
 $canCreate = Auth::can($admin, 'create');
 $canDelete = Auth::can($admin, 'delete');
