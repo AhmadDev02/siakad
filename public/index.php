@@ -30,6 +30,9 @@ if (is_file($composerAutoload)) {
 }
 
 Env::load(dirname(__DIR__) . '/.env');
+ini_set('display_errors', Config::isLocal() ? '1' : '0');
+ini_set('log_errors', '1');
+error_reporting(E_ALL);
 
 $request = new Request();
 $router = new Router();
