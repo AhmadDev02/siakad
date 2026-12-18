@@ -1,0 +1,7 @@
+.git
+.env
+.env.local
+storage/*.sqlite
+node_modules
+.DS_Store
+docs

@@ -1,0 +1,17 @@
+FROM php:8.5-cli-alpine
+
+RUN apk add --no-cache \
+    postgresql-dev \
+    sqlite-dev \
+    curl-dev \
+    oniguruma-dev \
+    && docker-php-ext-install -j$(nproc) pdo pdo_pgsql pdo_sqlite mbstring curl
+
+WORKDIR /app
+COPY . /app
+
+ENV PORT=80
+ENV PHP_CLI_SERVER_WORKERS=4
+EXPOSE 80
+
+CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-80} -t public public/index.php"]

@@ -1,0 +1,8 @@
+.env
+.env.local
+vendor/
+storage/*.sqlite
+storage/*.sqlite-wal
+storage/*.sqlite-shm
+.DS_Store
+.vercel

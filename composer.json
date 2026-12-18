@@ -1,0 +1,22 @@
+{
+  "name": "siakad/academic-system",
+  "description": "Sistem Akademik Modern (PHP 8.5 + Supabase + Vercel + Flutter REST API + Zoom Integration)",
+  "type": "project",
+  "require": {
+    "php": "^8.4",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*",
+    "ext-openssl": "*",
+    "ext-pdo": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}
