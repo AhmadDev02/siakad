@@ -241,11 +241,13 @@ $canDelete = Auth::can($admin, 'delete');
         <li>Masuk ke <strong>Zoom App Marketplace</strong> di <code class="mono">https://marketplace.zoom.us/</code> menggunakan akun Zoom pengelola.</li>
         <li>Klik menu <strong>Develop</strong> lalu pilih <strong>Build App</strong>, kemudian pilih tipe aplikasi <strong>Server-to-Server OAuth</strong>.</li>
         <li>Beri nama aplikasi (misalnya <em>SIAKAD Integration</em>). Pada tab <strong>App Credentials</strong>, salin <strong>Account ID</strong>, <strong>Client ID</strong>, dan <strong>Client Secret</strong>.</li>
-        <li>Buka tab <strong>Scopes</strong>, klik <strong>Add Scopes</strong>, lalu centang minimal izin berikut:
+        <li>Buka tab <strong>Scopes</strong>, klik <strong>Add Scopes</strong>, lalu centang izin granular berikut:
             <ul style="margin-top: 6px;">
-                <li><code class="mono">meeting:write:meeting:admin</code> atau <code class="mono">meeting:write:admin</code></li>
-                <li><code class="mono">meeting:read:meeting:admin</code> atau <code class="mono">meeting:read:admin</code></li>
-                <li><code class="mono">user:read:user:admin</code> atau <code class="mono">user:read:admin</code></li>
+                <li><code class="mono">meeting:read:list_meetings:admin</code> (wajib untuk tombol Sinkronkan dari Zoom API)</li>
+                <li><code class="mono">meeting:read:meeting:admin</code></li>
+                <li><code class="mono">meeting:write:meeting:admin</code> (wajib untuk buat sesi Zoom otomatis)</li>
+                <li><code class="mono">meeting:delete:meeting:admin</code> (opsional untuk hapus sesi di Zoom)</li>
+                <li><code class="mono">user:read:user:admin</code></li>
             </ul>
         </li>
         <li>Lengkapi tab <strong>Information</strong>, lalu buka tab <strong>Activation</strong> dan klik tombol <strong>Activate your app</strong>.</li>

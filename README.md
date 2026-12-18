@@ -57,6 +57,6 @@ Proyek ini menyertakan `Dockerfile.vercel` (PHP 8.5 + ekstensi `pdo_pgsql`, `pdo
 1. Buka [Zoom App Marketplace](https://marketplace.zoom.us/) dan login.
 2. Pilih **Develop -> Build App -> Server-to-Server OAuth**.
 3. Salin **Account ID**, **Client ID**, dan **Client Secret** dari tab **App Credentials**.
-4. Pada tab **Scopes**, tambahkan: `meeting:write:admin` (atau `meeting:write:meeting:admin`), `meeting:read:admin` (`meeting:read:meeting:admin`), dan `user:read:admin` (`user:read:user:admin`).
+4. Pada tab **Scopes**, tambahkan scope granular berikut: `meeting:read:list_meetings:admin`, `meeting:read:meeting:admin`, `meeting:write:meeting:admin`, `meeting:delete:meeting:admin`, dan `user:read:user:admin`.
 5. Aktifkan aplikasi di tab **Activation -> Activate your app**.
 6. Masukkan kredensial tersebut ke `.env` / Vercel Env (`ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`) atau melalui form Super Admin di `/admin/zoom`.
